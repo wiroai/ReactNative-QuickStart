@@ -61,7 +61,7 @@ describe('discovery model decoding', () => {
   });
 
   it('keeps the dynamicprice JSON string from Tool/List', () => {
-    const tiers = '[{"inputs":{},"price":0.09,"priceMethod":"cpr"}]';
+    const tiers = '[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]';
 
     const model = WiroModel.parse(
       parseWiroJson(JSON.stringify({ dynamicprice: tiers })),
@@ -71,14 +71,16 @@ describe('discovery model decoding', () => {
   });
 
   it('encodes the dynamicprice array from Tool/Detail as JSON text', () => {
-    const tiers = [{ inputs: {}, price: 0.039, priceMethod: 'cpo' }];
+    const tiers = [
+      { inputs: {}, price: 0.039, priceMethod: 'per-output-file' },
+    ];
 
     const schema = WiroModelSchema.parse(
       parseWiroJson(JSON.stringify({ dynamicprice: tiers })),
     );
 
     expect(schema.model.dynamicPrice).toBe(
-      '[{"inputs":{},"price":0.039,"priceMethod":"cpo"}]',
+      '[{"inputs":{},"price":0.039,"priceMethod":"per-output-file"}]',
     );
     expect(JSON.parse(schema.model.dynamicPrice ?? '')).toEqual(tiers);
   });
