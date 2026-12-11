@@ -10,3 +10,18 @@ updates:
     open-pull-requests-limit: 10
     schedule:
       interval: weekly
+    groups:
+      # Each Expo SDK release lists the versions of these packages that work
+      # together, so they are updated in one pull request.
+      expo-sdk:
+        patterns:
+          - expo
+          - expo-*
+          - jest-expo
+          - react-native
+          - '@react-native/*'
+    ignore:
+      # Each Expo SDK and React Native release pins react and react-dom to one
+      # exact version, so they move with an Expo SDK upgrade, not on their own.
+      - dependency-name: react
+      - dependency-name: react-dom
