@@ -24,7 +24,7 @@ describe('discovery model decoding', () => {
         JSON.stringify({
           categories: ['image', 7, true],
           cleanslugowner: 'openai',
-          cleanslugproject: 'gpt-image-2',
+          cleanslugproject: 'gpt-image-2-6-sunburst',
           futureField: { retained: true },
           id: 42,
           image: 'https://cdn.example.com/a.png',
@@ -36,15 +36,15 @@ describe('discovery model decoding', () => {
             runcount: '100',
             successcount: 90,
           }),
-          title: 'GPT Image 2',
+          title: 'GPT Image 2.6 Sunburst',
         }),
       ),
     );
 
     expect(model.id).toBe('42');
     expect(model.owner).toBe('openai');
-    expect(model.slug).toBe('gpt-image-2');
-    expect(model.modelId?.slug).toBe('openai/gpt-image-2');
+    expect(model.slug).toBe('gpt-image-2-6-sunburst');
+    expect(model.modelId?.slug).toBe('openai/gpt-image-2-6-sunburst');
     expect(model.categories).toEqual(['image', '7', 'true']);
     expect(model.taskStats).toMatchObject({
       errorCount: 10,

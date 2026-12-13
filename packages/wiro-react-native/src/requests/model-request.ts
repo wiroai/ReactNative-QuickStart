@@ -5,8 +5,8 @@ import { immutableJson } from '../models/model-utils';
 import {
   WiroFlux2ProRequest,
   type WiroFlux2ProRequestOptions,
-  WiroGptImage2Request,
-  type WiroGptImage2RequestOptions,
+  WiroGptImage26SunburstRequest,
+  type WiroGptImage26SunburstRequestOptions,
   WiroGrokImagineImageRequest,
   type WiroGrokImagineImageRequestOptions,
   WiroGrokImagineVideoRequest,
@@ -53,8 +53,10 @@ export const Wiro = Object.freeze({
   flux2Pro(options: WiroFlux2ProRequestOptions): WiroFlux2ProRequest {
     return new WiroFlux2ProRequest(options);
   },
-  gptImage2(options: WiroGptImage2RequestOptions): WiroGptImage2Request {
-    return new WiroGptImage2Request(options);
+  gptImage26Sunburst(
+    options: WiroGptImage26SunburstRequestOptions,
+  ): WiroGptImage26SunburstRequest {
+    return new WiroGptImage26SunburstRequest(options);
   },
   grokImagineImage(
     options: WiroGrokImagineImageRequestOptions,

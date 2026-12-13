@@ -11,15 +11,15 @@ export const WiroFlux2ProOutputFormat = enumValues({
 export type WiroFlux2ProOutputFormat =
   (typeof WiroFlux2ProOutputFormat)[keyof typeof WiroFlux2ProOutputFormat];
 
-export const WiroGptImage2Resolution = enumValues({
+export const WiroGptImage26SunburstResolution = enumValues({
   r1k: '1k',
   r2k: '2k',
   r4k: '4k',
 });
-export type WiroGptImage2Resolution =
-  (typeof WiroGptImage2Resolution)[keyof typeof WiroGptImage2Resolution];
+export type WiroGptImage26SunburstResolution =
+  (typeof WiroGptImage26SunburstResolution)[keyof typeof WiroGptImage26SunburstResolution];
 
-export const WiroGptImage2Ratio = enumValues({
+export const WiroGptImage26SunburstRatio = enumValues({
   landscape16x9: '16:9',
   landscape3x2: '3:2',
   portrait2x3: '2:3',
@@ -28,38 +28,49 @@ export const WiroGptImage2Ratio = enumValues({
   square: '1:1',
   standard4x3: '4:3',
 });
-export type WiroGptImage2Ratio =
-  (typeof WiroGptImage2Ratio)[keyof typeof WiroGptImage2Ratio];
+export type WiroGptImage26SunburstRatio =
+  (typeof WiroGptImage26SunburstRatio)[keyof typeof WiroGptImage26SunburstRatio];
 
-export const WiroGptImage2Quality = enumValues({
+export const WiroGptImage26SunburstQuality = enumValues({
+  high: 'high',
+  low: 'low',
+  max: 'max',
+  medium: 'medium',
+  xhigh: 'xhigh',
+});
+export type WiroGptImage26SunburstQuality =
+  (typeof WiroGptImage26SunburstQuality)[keyof typeof WiroGptImage26SunburstQuality];
+
+export const WiroGptImage26SunburstBackground = enumValues({
+  auto: 'auto',
+  opaque: 'opaque',
+  transparent: 'transparent',
+});
+export type WiroGptImage26SunburstBackground =
+  (typeof WiroGptImage26SunburstBackground)[keyof typeof WiroGptImage26SunburstBackground];
+
+export const WiroGptImage26SunburstComplexity = enumValues({
   high: 'high',
   low: 'low',
   medium: 'medium',
 });
-export type WiroGptImage2Quality =
-  (typeof WiroGptImage2Quality)[keyof typeof WiroGptImage2Quality];
+export type WiroGptImage26SunburstComplexity =
+  (typeof WiroGptImage26SunburstComplexity)[keyof typeof WiroGptImage26SunburstComplexity];
 
-export const WiroGptImage2Background = enumValues({
-  auto: 'auto',
-  opaque: 'opaque',
-});
-export type WiroGptImage2Background =
-  (typeof WiroGptImage2Background)[keyof typeof WiroGptImage2Background];
-
-export const WiroGptImage2OutputFormat = enumValues({
+export const WiroGptImage26SunburstOutputFormat = enumValues({
   jpeg: 'jpeg',
   png: 'png',
   webp: 'webp',
 });
-export type WiroGptImage2OutputFormat =
-  (typeof WiroGptImage2OutputFormat)[keyof typeof WiroGptImage2OutputFormat];
+export type WiroGptImage26SunburstOutputFormat =
+  (typeof WiroGptImage26SunburstOutputFormat)[keyof typeof WiroGptImage26SunburstOutputFormat];
 
-export const WiroGptImage2Moderation = enumValues({
+export const WiroGptImage26SunburstModeration = enumValues({
   auto: 'auto',
   low: 'low',
 });
-export type WiroGptImage2Moderation =
-  (typeof WiroGptImage2Moderation)[keyof typeof WiroGptImage2Moderation];
+export type WiroGptImage26SunburstModeration =
+  (typeof WiroGptImage26SunburstModeration)[keyof typeof WiroGptImage26SunburstModeration];
 
 export const WiroNanoBananaProRatio = enumValues({
   landscape16x9: '16:9',

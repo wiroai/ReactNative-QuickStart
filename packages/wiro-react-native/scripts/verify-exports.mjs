@@ -11,7 +11,7 @@ import {
   WiroClient,
   WiroFlux2ProOutputFormat,
   WiroFlux2ProRequest,
-  WiroGptImage2Resolution,
+  WiroGptImage26SunburstResolution,
   WiroSdkInfo as importedInfo,
   WiroModelId,
   WiroModelSchema,
@@ -49,7 +49,7 @@ assert.equal(typeof WiroModelSchema.parse, 'function');
 assert.equal(typeof WiroPaginatedResult.parse, 'function');
 assert.equal(Wiro.model('owner/project', {}).model.slug, 'owner/project');
 assert.equal(typeof Wiro.flux2Pro, 'function');
-assert.equal(typeof Wiro.gptImage2, 'function');
+assert.equal(typeof Wiro.gptImage26Sunburst, 'function');
 assert.equal(typeof Wiro.nanoBananaPro, 'function');
 assert.equal(typeof Wiro.seedreamV4, 'function');
 assert.equal(typeof Wiro.grokImagineImage, 'function');
@@ -62,7 +62,7 @@ assert.equal(typeof Wiro.grokImagineVideo, 'function');
 assert.equal(typeof Wiro.lyria3, 'function');
 assert.equal(typeof WiroFlux2ProRequest, 'function');
 assert.equal(WiroFlux2ProOutputFormat.png, 'png');
-assert.equal(WiroGptImage2Resolution.r4k, '4k');
+assert.equal(WiroGptImage26SunburstResolution.r4k, '4k');
 assert.equal(WiroTaskStatus.completed.isTerminal, true);
 assert.equal(typeof WiroTask.parse, 'function');
 assert.equal(WiroTaskTrackingMode.polling, 'polling');

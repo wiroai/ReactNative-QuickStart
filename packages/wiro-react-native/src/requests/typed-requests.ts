@@ -9,12 +9,13 @@ import { WiroValidationError } from '../errors/wiro-error';
 import type { WiroModelRequest } from './model-request';
 import {
   type WiroFlux2ProOutputFormat,
-  type WiroGptImage2Background,
-  type WiroGptImage2Moderation,
-  type WiroGptImage2OutputFormat,
-  type WiroGptImage2Quality,
-  type WiroGptImage2Ratio,
-  type WiroGptImage2Resolution,
+  type WiroGptImage26SunburstBackground,
+  type WiroGptImage26SunburstComplexity,
+  type WiroGptImage26SunburstModeration,
+  type WiroGptImage26SunburstOutputFormat,
+  type WiroGptImage26SunburstQuality,
+  type WiroGptImage26SunburstRatio,
+  type WiroGptImage26SunburstResolution,
   type WiroGrokImagineImageRatio,
   type WiroGrokImagineImageResolution,
   type WiroGrokImagineVideoRatio,
@@ -85,24 +86,26 @@ export class WiroFlux2ProRequest extends WiroTypedRequest {
   }
 }
 
-export interface WiroGptImage2RequestOptions {
-  readonly background?: WiroGptImage2Background;
+export interface WiroGptImage26SunburstRequestOptions {
+  readonly background?: WiroGptImage26SunburstBackground;
+  readonly complexity?: WiroGptImage26SunburstComplexity;
+  readonly inputImageMarkups?: readonly WiroFileInput[];
   readonly inputImageMasks?: readonly WiroFileInput[];
   readonly inputImages?: readonly WiroFileInput[];
-  readonly moderation?: WiroGptImage2Moderation;
+  readonly moderation?: WiroGptImage26SunburstModeration;
   readonly outputCompression?: number;
-  readonly outputFormat?: WiroGptImage2OutputFormat;
+  readonly outputFormat?: WiroGptImage26SunburstOutputFormat;
   readonly prompt: string;
-  readonly quality: WiroGptImage2Quality;
-  readonly ratio: WiroGptImage2Ratio;
-  readonly resolution: WiroGptImage2Resolution;
+  readonly quality: WiroGptImage26SunburstQuality;
+  readonly ratio: WiroGptImage26SunburstRatio;
+  readonly resolution: WiroGptImage26SunburstResolution;
   readonly samples: number;
 }
 
-export class WiroGptImage2Request extends WiroTypedRequest {
-  readonly options: Readonly<WiroGptImage2RequestOptions>;
+export class WiroGptImage26SunburstRequest extends WiroTypedRequest {
+  readonly options: Readonly<WiroGptImage26SunburstRequestOptions>;
 
-  constructor(options: WiroGptImage2RequestOptions) {
+  constructor(options: WiroGptImage26SunburstRequestOptions) {
     requireNonEmpty(options.prompt, 'prompt');
     requireMaxLength(options.prompt, 32_000, 'prompt');
     requireRange(options.samples, 1, 10, 'samples');
@@ -112,7 +115,7 @@ export class WiroGptImage2Request extends WiroTypedRequest {
       100,
       'outputCompression',
     );
-    super('openai', 'gpt-image-2');
+    super('openai', 'gpt-image-2-6-sunburst');
     this.options = freezeOptions(options);
     Object.freeze(this);
   }
@@ -126,6 +129,8 @@ export class WiroGptImage2Request extends WiroTypedRequest {
     json.samples = WiroValue.number(this.options.samples);
     setFiles(json, 'inputImage', this.options.inputImages);
     setFiles(json, 'inputImageMask', this.options.inputImageMasks);
+    setFiles(json, 'inputImageMarkup', this.options.inputImageMarkups);
+    setString(json, 'complexity', this.options.complexity);
     setString(json, 'background', this.options.background);
     setString(json, 'outputFormat', this.options.outputFormat);
     setNumber(json, 'outputCompression', this.options.outputCompression);

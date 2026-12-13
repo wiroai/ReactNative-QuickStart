@@ -10,9 +10,9 @@ import {
   WiroFlux2ProOutputFormat,
   type WiroFlux2ProRequest,
   type WiroFlux2ProRequestOptions,
-  WiroGptImage2Quality,
-  WiroGptImage2Ratio,
-  WiroGptImage2Resolution,
+  WiroGptImage26SunburstQuality,
+  WiroGptImage26SunburstRatio,
+  WiroGptImage26SunburstResolution,
   WiroSdkInfo,
   type WiroModel,
   WiroModelId,
@@ -70,11 +70,11 @@ const typedOptions: WiroFlux2ProRequestOptions = {
   prompt: 'hello',
 };
 const typedRequest: WiroFlux2ProRequest = Wiro.flux2Pro(typedOptions);
-const gptRequest = Wiro.gptImage2({
+const gptRequest = Wiro.gptImage26Sunburst({
   prompt: 'hello',
-  quality: WiroGptImage2Quality.high,
-  ratio: WiroGptImage2Ratio.square,
-  resolution: WiroGptImage2Resolution.r1k,
+  quality: WiroGptImage26SunburstQuality.high,
+  ratio: WiroGptImage26SunburstRatio.square,
+  resolution: WiroGptImage26SunburstResolution.r1k,
   samples: 1,
 });
 const run: Promise<WiroRunResult> = client.run(request);
