@@ -57,7 +57,7 @@ useEffect(() => () => client.close(), [client]);
 
 ## Run a model
 
-Typed factories check parameters at compile time for FLUX.2 Pro, GPT Image 2, Nano Banana Pro, Seedream v4, Grok Imagine Image, Runway Gen-4.5, Seedance 2.0, Kling V3, Veo 3.1, Hailuo 2.3 Fast, Grok Imagine Video and Lyria 3 (`Wiro.flux2Pro`, `Wiro.gptImage2`, `Wiro.veo31` and so on). `subscribe` starts the run, follows the task and resolves when it ends. Tell the user the expected cost first (see Money rules).
+Typed factories check parameters at compile time for FLUX.2 Pro, GPT Image 2.6 Sunburst, Nano Banana Pro, Seedream v4, Grok Imagine Image, Runway Gen-4.5, Seedance 2.0, Kling V3, Veo 3.1, Hailuo 2.3 Fast, Grok Imagine Video and Lyria 3 (`Wiro.flux2Pro`, `Wiro.gptImage26Sunburst`, `Wiro.veo31` and so on). `subscribe` starts the run, follows the task and resolves when it ends. Tell the user the expected cost first (see Money rules).
 
 ```ts
 import { Wiro, WiroFlux2ProOutputFormat } from '@wiro-ai/wiro-react-native';

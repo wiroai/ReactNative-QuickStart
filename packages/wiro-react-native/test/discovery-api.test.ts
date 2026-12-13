@@ -139,7 +139,7 @@ describe('WiroClient discovery wire contract', () => {
               {
                 id: 'model-1',
                 slugowner: 'openai',
-                slugproject: 'gpt-image-2',
+                slugproject: 'gpt-image-2-6-sunburst',
               },
             ],
             total: '2',
@@ -207,7 +207,7 @@ describe('WiroClient discovery wire contract', () => {
     transport.enqueueJson(200, '{"tool":[]}');
 
     const error = await client(transport)
-      .getModelSchema(new WiroModelId('openai', 'gpt-image-2'))
+      .getModelSchema(new WiroModelId('openai', 'gpt-image-2-6-sunburst'))
       .catch((caught: unknown) => caught);
 
     expect(error).toBeInstanceOf(WiroUnknownApiError);

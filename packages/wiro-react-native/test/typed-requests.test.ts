@@ -6,12 +6,13 @@ import {
   WiroFileInput,
   WiroFileInputValue,
   WiroFlux2ProOutputFormat,
-  WiroGptImage2Background,
-  WiroGptImage2Moderation,
-  WiroGptImage2OutputFormat,
-  WiroGptImage2Quality,
-  WiroGptImage2Ratio,
-  WiroGptImage2Resolution,
+  WiroGptImage26SunburstBackground,
+  WiroGptImage26SunburstComplexity,
+  WiroGptImage26SunburstModeration,
+  WiroGptImage26SunburstOutputFormat,
+  WiroGptImage26SunburstQuality,
+  WiroGptImage26SunburstRatio,
+  WiroGptImage26SunburstResolution,
   WiroGrokImagineImageRatio,
   WiroGrokImagineImageResolution,
   WiroGrokImagineVideoRatio,
@@ -34,7 +35,7 @@ import {
   stringifyWiroJson,
 } from '../src';
 import flux2ProFixture from './fixtures/wire/requests/flux2_pro.json';
-import gptImage2Fixture from './fixtures/wire/requests/gpt_image_2.json';
+import gptImage26SunburstFixture from './fixtures/wire/requests/gpt_image_2_6_sunburst.json';
 import grokImagineImageFixture from './fixtures/wire/requests/grok_imagine_image.json';
 import grokImagineVideoFixture from './fixtures/wire/requests/grok_imagine_video.json';
 import hailuo23FastFixture from './fixtures/wire/requests/hailuo_23_fast.json';
@@ -65,21 +66,25 @@ describe('typed request wire contracts', () => {
       'black-forest-labs/flux-2-pro',
     ],
     [
-      Wiro.gptImage2({
-        background: WiroGptImage2Background.opaque,
+      Wiro.gptImage26Sunburst({
+        background: WiroGptImage26SunburstBackground.transparent,
+        complexity: WiroGptImage26SunburstComplexity.medium,
+        inputImageMarkups: [
+          WiroFileInput.url('https://example.com/markup.png'),
+        ],
         inputImageMasks: [WiroFileInput.url('https://example.com/mask.png')],
         inputImages: [image],
-        moderation: WiroGptImage2Moderation.low,
+        moderation: WiroGptImage26SunburstModeration.low,
         outputCompression: 80,
-        outputFormat: WiroGptImage2OutputFormat.webp,
+        outputFormat: WiroGptImage26SunburstOutputFormat.webp,
         prompt: 'A mug',
-        quality: WiroGptImage2Quality.low,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.xhigh,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 2,
       }),
-      gptImage2Fixture,
-      'openai/gpt-image-2',
+      gptImage26SunburstFixture,
+      'openai/gpt-image-2-6-sunburst',
     ],
     [
       Wiro.nanoBananaPro({
@@ -205,11 +210,11 @@ describe('typed request omission and encoding', () => {
   it.each([
     [Wiro.flux2Pro({ prompt: 'p' }), ['prompt']],
     [
-      Wiro.gptImage2({
+      Wiro.gptImage26Sunburst({
         prompt: 'p',
-        quality: WiroGptImage2Quality.high,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.high,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 1,
       }),
       ['prompt', 'resolution', 'ratio', 'quality', 'samples'],
@@ -376,19 +381,19 @@ describe('typed request validation', () => {
       }),
     () => Wiro.flux2Pro({ prompt: 'p', seed: -1 }),
     () =>
-      Wiro.gptImage2({
+      Wiro.gptImage26Sunburst({
         prompt: '',
-        quality: WiroGptImage2Quality.low,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.low,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 1,
       }),
     () =>
-      Wiro.gptImage2({
+      Wiro.gptImage26Sunburst({
         prompt: 'p',
-        quality: WiroGptImage2Quality.low,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.low,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 11,
       }),
     () =>
@@ -494,20 +499,20 @@ describe('typed request validation', () => {
 
   it.each([
     () =>
-      Wiro.gptImage2({
+      Wiro.gptImage26Sunburst({
         outputCompression: 101,
         prompt: 'p',
-        quality: WiroGptImage2Quality.low,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.low,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 1,
       }),
     () =>
-      Wiro.gptImage2({
+      Wiro.gptImage26Sunburst({
         prompt: 'p'.repeat(32_001),
-        quality: WiroGptImage2Quality.low,
-        ratio: WiroGptImage2Ratio.square,
-        resolution: WiroGptImage2Resolution.r1k,
+        quality: WiroGptImage26SunburstQuality.low,
+        ratio: WiroGptImage26SunburstRatio.square,
+        resolution: WiroGptImage26SunburstResolution.r1k,
         samples: 1,
       }),
     () => Wiro.nanoBananaPro({ prompt: '' }),
@@ -607,7 +612,7 @@ describe('typed enum catalogs', () => {
       jpeg: 'jpeg',
       png: 'png',
     });
-    expect(Object.values(WiroGptImage2Ratio)).toEqual(
+    expect(Object.values(WiroGptImage26SunburstRatio)).toEqual(
       expect.arrayContaining([
         '1:1',
         '3:2',
@@ -648,12 +653,13 @@ describe('typed enum catalogs', () => {
   it('covers every enum case', () => {
     const catalog = {
       flux: Object.values(WiroFlux2ProOutputFormat),
-      gptBackground: Object.values(WiroGptImage2Background),
-      gptFormat: Object.values(WiroGptImage2OutputFormat),
-      gptModeration: Object.values(WiroGptImage2Moderation),
-      gptQuality: Object.values(WiroGptImage2Quality),
-      gptRatio: Object.values(WiroGptImage2Ratio),
-      gptResolution: Object.values(WiroGptImage2Resolution),
+      gptBackground: Object.values(WiroGptImage26SunburstBackground),
+      gptComplexity: Object.values(WiroGptImage26SunburstComplexity),
+      gptFormat: Object.values(WiroGptImage26SunburstOutputFormat),
+      gptModeration: Object.values(WiroGptImage26SunburstModeration),
+      gptQuality: Object.values(WiroGptImage26SunburstQuality),
+      gptRatio: Object.values(WiroGptImage26SunburstRatio),
+      gptResolution: Object.values(WiroGptImage26SunburstResolution),
       grokImageRatio: Object.values(WiroGrokImagineImageRatio),
       grokImageResolution: Object.values(WiroGrokImagineImageResolution),
       grokVideoRatio: Object.values(WiroGrokImagineVideoRatio),
@@ -683,6 +689,12 @@ describe('typed enum catalogs', () => {
         "gptBackground": [
           "auto",
           "opaque",
+          "transparent",
+        ],
+        "gptComplexity": [
+          "high",
+          "low",
+          "medium",
         ],
         "gptFormat": [
           "jpeg",
@@ -696,7 +708,9 @@ describe('typed enum catalogs', () => {
         "gptQuality": [
           "high",
           "low",
+          "max",
           "medium",
+          "xhigh",
         ],
         "gptRatio": [
           "16:9",

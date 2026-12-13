@@ -105,17 +105,17 @@ Use the `Wiro` factories for compile-time checked request parameters:
 ```ts
 import {
   Wiro,
-  WiroGptImage2Quality,
-  WiroGptImage2Ratio,
-  WiroGptImage2Resolution,
+  WiroGptImage26SunburstQuality,
+  WiroGptImage26SunburstRatio,
+  WiroGptImage26SunburstResolution,
 } from '@wiro-ai/wiro-react-native';
 
 const result = await client.subscribe(
-  Wiro.gptImage2({
+  Wiro.gptImage26Sunburst({
     prompt: 'A modern cabin beside a frozen lake',
-    quality: WiroGptImage2Quality.high,
-    ratio: WiroGptImage2Ratio.landscape16x9,
-    resolution: WiroGptImage2Resolution.r2k,
+    quality: WiroGptImage26SunburstQuality.high,
+    ratio: WiroGptImage26SunburstRatio.landscape16x9,
+    resolution: WiroGptImage26SunburstResolution.r2k,
     samples: 1,
   }),
 );
@@ -124,7 +124,7 @@ const result = await client.subscribe(
 Typed factories are available for:
 
 - FLUX.2 Pro
-- GPT Image 2
+- GPT Image 2.6 Sunburst
 - Nano Banana Pro
 - Seedream v4
 - Grok Imagine Image
