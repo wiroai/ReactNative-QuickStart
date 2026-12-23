@@ -3,6 +3,7 @@ import { WiroModelId } from '../core/identifiers';
 import {
   type MalformedJsonHandler,
   readDate,
+  readDouble,
   readInteger,
   readJsonText,
   readObject,
@@ -55,6 +56,7 @@ export interface WiroModelOptions {
   readonly computingTime?: string | undefined;
   readonly cps?: string | undefined;
   readonly description?: string | undefined;
+  readonly discount?: number | undefined;
   readonly dynamicPrice?: string | undefined;
   readonly id: string;
   readonly imageUrl?: URL | undefined;
@@ -69,15 +71,28 @@ export interface WiroModelOptions {
 }
 
 export class WiroModel {
+  /**
+   * Approximate list price of a run in US dollars, before `discount`. `0` for
+   * a model that has price rows: read `dynamicPrice` there.
+   */
   readonly approximateCost: string | undefined;
   readonly categories: readonly string[];
   readonly computingTime: string | undefined;
+  /** List price of one second of run time, before `discount`. */
   readonly cps: string | undefined;
   readonly description: string | undefined;
   /**
-   * JSON text of the model's pricing tiers, such as
+   * Discount in percent that comes off every list price of the model;
+   * `100` means a run is free. It is your account's own discount when the
+   * client has credentials and that one is higher than the public one.
+   * `undefined` when there is none.
+   */
+  readonly discount: number | undefined;
+  /**
+   * JSON text of the model's price rows, such as
    * `[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]`. Read from the
    * `dynamicprice` field of both `Tool/List` and `Tool/Detail` responses.
+   * These are list prices, before `discount`.
    */
   readonly dynamicPrice: string | undefined;
   readonly id: string;
@@ -97,6 +112,7 @@ export class WiroModel {
     this.computingTime = options.computingTime;
     this.cps = options.cps;
     this.description = options.description;
+    this.discount = options.discount;
     this.dynamicPrice = options.dynamicPrice;
     this.id = options.id;
     this.#imageUrl = options.imageUrl?.toString();
@@ -130,6 +146,7 @@ export class WiroModel {
       computingTime: readString(json.computingtime),
       cps: readString(json.cps),
       description: readString(json.description),
+      discount: readDouble(json.discount),
       dynamicPrice: readJsonText(json.dynamicprice),
       id: readString(json.id) ?? '',
       imageUrl: readUrl(json.image),

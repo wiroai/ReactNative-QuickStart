@@ -85,6 +85,17 @@ describe('discovery model decoding', () => {
     expect(JSON.parse(schema.model.dynamicPrice ?? '')).toEqual(tiers);
   });
 
+  it('reads the discount in percent', () => {
+    const parse = (discount: unknown) =>
+      WiroModel.parse(parseWiroJson(JSON.stringify({ discount }))).discount;
+
+    expect(parse(60)).toBe(60);
+    expect(parse('12.5')).toBe(12.5);
+    expect(parse(0)).toBe(0);
+    expect(parse(null)).toBeUndefined();
+    expect(parse(undefined)).toBeUndefined();
+  });
+
   it('uses slug fallbacks and rejects invalid derived IDs', () => {
     const fallback = WiroModel.parse(
       parseWiroJson('{"slugowner":"owner","slugproject":"project"}'),
@@ -198,6 +209,59 @@ describe('model schema decoding and validation', () => {
     expect(Object.isFrozen(schema.parameters)).toBe(true);
   });
 
+  it('reads defaults, limits, and option labels from the live keys', () => {
+    const schema = WiroModelSchema.parse(liveSchemaFixture());
+    const [prompt, resolution, seed, sharpen, tools] = schema.parameters;
+
+    expect(prompt).toMatchObject({ defaultValue: 'A diver', kind: 'text' });
+    expect(resolution).toMatchObject({
+      defaultValue: '480p',
+      kind: 'select',
+      options: [
+        { label: '480P', value: '480p' },
+        { label: '4K Wiro', value: '4k-wiro' },
+      ],
+    });
+    expect(seed).toMatchObject({
+      defaultValue: 0,
+      kind: 'number',
+      maximum: 4_294_967_295,
+      minimum: 0,
+      step: 1,
+    });
+    expect(sharpen).toMatchObject({
+      defaultValue: undefined,
+      kind: 'number',
+      maximum: 1,
+      minimum: 0,
+      step: 0.01,
+    });
+    expect(tools).toMatchObject({
+      defaultValue: WiroValue.string('true'),
+      kind: 'unknown',
+    });
+    expect(
+      schema.validate({
+        seed: WiroValue.number(-1),
+        sharpen: WiroValue.number(2),
+      }),
+    ).toEqual(['seed must be at least 0', 'sharpen must be at most 1']);
+  });
+
+  it('reads the older parameter keys only where the live ones are empty', () => {
+    const parse = (defaultvalue: unknown) =>
+      WiroModelParameter.parse(
+        parseWiroJson(
+          JSON.stringify({ default: 'older', defaultvalue, type: 'text' }),
+        ),
+      );
+
+    expect(parse('live')).toMatchObject({ defaultValue: 'live' });
+    expect(parse('')).toMatchObject({ defaultValue: 'older' });
+    expect(parse(null)).toMatchObject({ defaultValue: 'older' });
+    expect(parse(undefined)).toMatchObject({ defaultValue: 'older' });
+  });
+
   it('uses safe defaults for sparse schemas and pages', () => {
     const sparse = parseWiroJson('{}');
     const schema = WiroModelSchema.parse(sparse);
@@ -309,6 +373,65 @@ describe('model schema decoding and validation', () => {
     expect(malformed).toEqual(['{"bad"']);
   });
 });
+
+function liveSchemaFixture() {
+  const unset = {
+    defaultvalue: '',
+    incrementby: '',
+    maxvalue: '',
+    minvalue: '',
+  };
+  return parseWiroJson(
+    JSON.stringify({
+      parameters: [
+        {
+          items: [
+            {
+              ...unset,
+              defaultvalue: 'A diver',
+              id: 'prompt',
+              type: 'textarea',
+            },
+            {
+              ...unset,
+              defaultvalue: '480p',
+              id: 'resolution',
+              options: [
+                { text: '480P', value: '480p' },
+                { text: '4K Wiro', value: '4k-wiro' },
+              ],
+              type: 'select',
+            },
+            {
+              ...unset,
+              defaultvalue: '0',
+              id: 'seed',
+              incrementby: '1',
+              maxvalue: '4294967295',
+              minvalue: '0',
+              type: 'number',
+            },
+            {
+              ...unset,
+              id: 'sharpen',
+              incrementby: '0.01',
+              maxvalue: '1',
+              minvalue: '0',
+              type: 'float',
+            },
+            {
+              ...unset,
+              defaultvalue: 'true',
+              id: 'parallel_tool_calls',
+              type: 'checkbox',
+            },
+          ],
+          title: '',
+        },
+      ],
+    }),
+  );
+}
 
 function schemaFixture() {
   return parseWiroJson(

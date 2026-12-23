@@ -125,6 +125,24 @@ describe('Wiro task decoding', () => {
     );
   });
 
+  it('reads the charged cost apart from the list price', () => {
+    const parse = (chargedcost: unknown) =>
+      WiroTask.parse(
+        parseWiroJson(JSON.stringify({ chargedcost, totalcost: '0.15' })),
+      );
+    const charged = parse('0.06');
+
+    expect(charged.totalCost).toBe(0.15);
+    expect(charged.chargedCost).toBe(0.06);
+    expect(charged.toJSON()).toMatchObject({
+      chargedCost: 0.06,
+      totalCost: 0.15,
+    });
+    expect(parse('0').chargedCost).toBe(0);
+    expect(parse(null).chargedCost).toBeUndefined();
+    expect(parse(undefined).chargedCost).toBeUndefined();
+  });
+
   it('supports the singular output alias and sparse defaults', () => {
     const task = WiroTask.parse(
       parseWiroJson(

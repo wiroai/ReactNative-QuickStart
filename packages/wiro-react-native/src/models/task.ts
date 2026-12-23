@@ -14,6 +14,7 @@ import { WiroTaskOutput } from './task-output';
 import { WiroTaskStatus } from './task-status';
 
 export interface WiroTaskOptions {
+  readonly chargedCost?: number | undefined;
   readonly debugOutput?: string | undefined;
   readonly elapsed?: number | undefined;
   readonly endTime?: Date | undefined;
@@ -33,6 +34,12 @@ export interface WiroTaskOptions {
 }
 
 export class WiroTask {
+  /**
+   * What your Wiro wallet paid for the run. `undefined` until the charge is
+   * booked, a second or two after the run ends: read the task again with
+   * `getTask`. `0` for a free, failed or cancelled run.
+   */
+  readonly chargedCost: number | undefined;
   readonly debugOutput: string | undefined;
   readonly elapsed: number | undefined;
   readonly exitCode: number | undefined;
@@ -46,11 +53,16 @@ export class WiroTask {
   readonly status: WiroTaskStatus;
   readonly statusRawValue: string;
   readonly taskToken: WiroTaskToken | undefined;
+  /**
+   * The list price of the run, before any discount. A failed run carries it
+   * too, although it costs nothing. Read `chargedCost` for what was paid.
+   */
   readonly totalCost: number | undefined;
   readonly #endTimeMs: number | undefined;
   readonly #startTimeMs: number | undefined;
 
   constructor(options: WiroTaskOptions) {
+    this.chargedCost = options.chargedCost;
     this.debugOutput = options.debugOutput;
     this.elapsed = options.elapsed;
     this.#endTimeMs = options.endTime?.getTime();
@@ -92,6 +104,7 @@ export class WiroTask {
 
   toJSON(): Readonly<Record<string, unknown>> {
     return Object.freeze({
+      chargedCost: this.chargedCost,
       debugOutput: this.debugOutput,
       elapsed: this.elapsed,
       endTime: this.endTime?.toISOString(),
@@ -120,6 +133,7 @@ export class WiroTask {
     const outputValue = json.outputs ?? json.output;
 
     return new WiroTask({
+      chargedCost: readDouble(json.chargedcost),
       debugOutput: readString(json.debugoutput),
       elapsed: durationMsFromSeconds(json.elapsedseconds),
       endTime: readDate(json.endtime),
