@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-23
 
+- `WiroTask.chargedCost` is new: what your wallet paid for a run, `0` for a
+  free, failed or cancelled one. It is `undefined` until the charge is booked, a
+  second or two after the run ends. `totalCost` is the list price.
+- `WiroModel.discount` is new: the percent that comes off the list prices in
+  `dynamicPrice`, `approximateCost` and `cps`. `100` means a run is free.
+- The default, minimum, maximum and step of a model parameter and the labels of
+  its options are now filled in. They were always empty. `schema.validate` now
+  also reports a number outside the model's limits.
 - Breaking: `Wiro.gptImage2` and `WiroGptImage2Request` are replaced by
   `Wiro.gptImage26Sunburst` and `WiroGptImage26SunburstRequest`, which run
   `openai/gpt-image-2-6-sunburst`. OpenAI retires `gpt-image-2` on

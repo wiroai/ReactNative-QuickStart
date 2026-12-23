@@ -30,7 +30,7 @@ export class WiroModelParameterOption {
 
   static parse(json: WiroJson): WiroModelParameterOption {
     return new WiroModelParameterOption({
-      label: readString(json.label) ?? '',
+      label: readString(json.text) ?? readString(json.label) ?? '',
       value: readString(json.value) ?? '',
     });
   }
@@ -135,6 +135,7 @@ export interface WiroTextModelParameterOptions {
 
 export class WiroTextModelParameter extends WiroModelParameterBase {
   readonly kind = 'text';
+  /** For a prompt this is usually a sample text to show in a form. */
   readonly defaultValue: string | undefined;
 
   constructor(options: WiroTextModelParameterOptions) {
@@ -304,10 +305,12 @@ function parseWiroModelParameter(
     WiroModelParameterOption.parse,
   );
 
+  const defaultValue = readSetting(json, 'defaultvalue', 'default');
+
   switch (type.toLowerCase()) {
     case 'select':
       return new WiroSelectModelParameter({
-        defaultValue: readString(json.default),
+        defaultValue: readString(defaultValue),
         info,
         options,
       });
@@ -317,16 +320,16 @@ function parseWiroModelParameter(
     case 'integer':
     case 'float':
       return new WiroNumberModelParameter({
-        defaultValue: readDouble(json.default),
+        defaultValue: readDouble(defaultValue),
         info,
-        maximum: readDouble(json.max),
-        minimum: readDouble(json.min),
-        step: readDouble(json.step),
+        maximum: readDouble(readSetting(json, 'maxvalue', 'max')),
+        minimum: readDouble(readSetting(json, 'minvalue', 'min')),
+        step: readDouble(readSetting(json, 'incrementby', 'step')),
       });
     case 'text':
     case 'textarea':
       return new WiroTextModelParameter({
-        defaultValue: readString(json.default),
+        defaultValue: readString(defaultValue),
         info,
       });
     case 'fileinput':
@@ -335,11 +338,28 @@ function parseWiroModelParameter(
       return new WiroFileModelParameter(info);
     default:
       return new WiroUnknownModelParameter({
-        defaultValue: json.default,
+        defaultValue,
         info,
         type,
       });
   }
+}
+
+/**
+ * Reads a setting of a parameter. Wiro sends `''` for one that is not set;
+ * `olderKey` is read only when `key` holds nothing.
+ */
+function readSetting(
+  json: WiroJson,
+  key: string,
+  olderKey: string,
+): WiroValue | undefined {
+  const value = json[key];
+  return value === undefined ||
+    value instanceof WiroNullValue ||
+    readString(value) === ''
+    ? json[olderKey]
+    : value;
 }
 
 function validateSelectParameter(
