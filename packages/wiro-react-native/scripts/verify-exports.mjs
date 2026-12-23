@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 import {
@@ -37,6 +38,22 @@ assert.equal(importedVersion, packageJson.version);
 assert.equal(importedInfo.version, importedVersion);
 assert.equal(requiredSdk.WIRO_SDK_VERSION, importedVersion);
 assert.equal(requiredSdk.WiroSdkInfo.version, importedVersion);
+
+// npm reads ^0.1.3 as >=0.1.3 <0.2.0, so a breaking 0.1.4 would reach every app
+// that depends on 0.1.3.
+const changelog = readFileSync(
+  new URL('../../../CHANGELOG.md', import.meta.url),
+  'utf8',
+);
+const start = changelog.indexOf(`\n## ${importedVersion} - `);
+assert.notEqual(start, -1, `CHANGELOG.md has no entry for ${importedVersion}`);
+const [, current, last = ''] = changelog.slice(start).split('\n## ');
+const caretBase = (version) => /^(?:0\.\d+|[1-9]\d*)/.exec(version)?.[0];
+assert.ok(
+  !current.includes('\n- Breaking:') || caretBase(current) !== caretBase(last),
+  `${importedVersion} is breaking and must leave the ^ range of the last version`,
+);
+
 assert.equal(new WiroModelId('owner', 'project').slug, 'owner/project');
 assert.equal(WiroValue.numberLexeme('1.2300').rawValue, '1.2300');
 assert.ok(new WiroValidationError('Invalid.') instanceof Error);

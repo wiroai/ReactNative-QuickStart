@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 - 2026-12-23
+## 0.2.0 - 2026-12-23
 
 - `WiroTask.chargedCost` is new: what your wallet paid for a run, `0` for a
   free, failed or cancelled one. It is `undefined` until the charge is booked, a
